@@ -1,0 +1,4 @@
+*.rpm
+*.log
+*spec-20*
+*.RPM-GPG-KEY-ONLYOFFICE
