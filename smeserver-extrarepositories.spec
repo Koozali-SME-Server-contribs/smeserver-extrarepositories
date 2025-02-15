@@ -4,7 +4,7 @@
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
-Release: %{release}
+Release: %{release}%{?dist}
 License: GNU GPL version 2
 URL: https://wiki.koozali.org
 Group: SMEserver/addon
