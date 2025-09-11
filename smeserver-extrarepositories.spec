@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 52
+%define release 53
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Thu Sep 11 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-53.sme
+- remove stephdl repo
+
 * Thu Sep 11 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-52.sme
 - add rabbitmq [SME: 13094]
 - update odoo to 16 17 18
@@ -1350,29 +1353,6 @@ REPO['IncludePkgs']=''
 REPO['Priority']=''
 createrepo
 
-
-
-
-#####################
-#####################
-#stephDL
-#####################
-#####################
-REPO['reponame']='stephdl'
-REPO['pkgname']=${REPO['reponame']}
-REPO['fullreponame']='Mirror Stephane de Labrusse'
-REPO['EnableGroups']='no'
-REPO['Visible']='yes'
-REPO['status']='disabled'
-REPO['BaseURL']='http://mirror.de-labrusse.fr/smeserver/$releasever'
-REPO['MirrorList']=''
-REPO['GPGCheck']='yes'
-REPO['GPGKey']='http://mirror.de-labrusse.fr/RPM-GPG-KEY'
-REPO['Exclude']=''
-REPO['IncludePkgs']=''
-REPO['Priority']=''
-createrepo
-
 #####################
 #####################
 #VirtualBox
@@ -1652,7 +1632,6 @@ cat %{name}-%{version}-filelist| grep rpmfusion			> %{name}-%{version}-filelist-
 cat %{name}-%{version}-filelist| grep sogo			> %{name}-%{version}-filelist-sogo
 cat %{name}-%{version}-filelist| grep spectrum2			> %{name}-%{version}-filelist-spectrum2
 cat %{name}-%{version}-filelist| grep springdale		> %{name}-%{version}-filelist-springdale
-cat %{name}-%{version}-filelist| grep stephdl			> %{name}-%{version}-filelist-stephdl
 cat %{name}-%{version}-filelist| grep virtualbox		> %{name}-%{version}-filelist-virtualbox
 cat %{name}-%{version}-filelist| grep -i wandisco               > %{name}-%{version}-filelist-wandisco
 cat %{name}-%{version}-filelist| grep webtatic			> %{name}-%{version}-filelist-webtatic
@@ -1901,13 +1880,6 @@ Summary: Springdale PUIAS Linux repos
 %description springdale
 Springdale PUIAS Linux repos
 %files springdale -f  %{name}-%{version}-filelist-springdale
-%defattr(-,root,root)
-
-%package stephdl
-Summary: Stephane De Labrusse Repository
-%description stephdl
-Stephane De Labrusse Repository
-%files stephdl -f  %{name}-%{version}-filelist-stephdl
 %defattr(-,root,root)
 
 %package virtualbox
