@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 54
+%define release 55
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -12,7 +12,7 @@ BuildRoot: /var/tmp/%{name}-%{version}
 BuildArchitectures: noarch
 BuildRequires: smeserver-devtools
 Requires: smeserver-release >= 10.0
-Requires: smeservr-update >= 11.0.0-28
+Requires: smeserver-update >= 11.0.0-28
 AutoReqProv: no
 Source0: https://raw.githubusercontent.com/ONLYOFFICE/repo/master/centos/RPM-GPG-KEY-ONLYOFFICE
 Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Mon Sep 22 2025 Brian Read <brianr@koozali.org> 0.1-55.sme
+- Correct Typo in require for smeserver-update [SME: 13169]
+
 * Fri Sep 12 2025 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-54.sme
 - remove centos sclo
 
