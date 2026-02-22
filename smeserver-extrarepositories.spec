@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 55
+%define release 56
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-56.sme
+- update asterisk repos
+
 * Mon Sep 22 2025 Brian Read <brianr@koozali.org> 0.1-55.sme
 - Correct Typo in require for smeserver-update [SME: 13169]
 
@@ -261,7 +264,7 @@ return 0
 # asterisk
 #####################
 #####################
-for elasver  in "13" "16"  '17' '18' ; do
+for elasver  in  '17' '18' '19' '20' '22' ; do
 REPO['reponame']="asterisk-$elasver"
 REPO['pkgname']='asterisk'
 REPO['fullreponame']="Asterisk $elasver (LTS) Packages @ tucny.com"
