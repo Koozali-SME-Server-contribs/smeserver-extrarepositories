@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 56
+%define release 57
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Tue Feb 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-57.sme
+- update nodejs repos
+
 * Sun Feb 22 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-56.sme
 - update asterisk repos
 
@@ -739,10 +742,10 @@ createrepo
 
 #####################
 #####################
-# NodeJS 4
+# NodeJS 
 #####################
 #####################
-for nodever  in "4" "5" "6" "7" "8" "9" "10" "11" "12" "13" "14" "15" "16" "17"; do
+for nodever  in "10" "11" "12" "13" "14" "15" "16" "17" "18" "19" "20" "21" "22"; do
 REPO['reponame']="node$nodever"
 REPO['pkgname']='node'
 REPO['fullreponame']="NodeJS $nodever"
