@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 57
+%define release 58
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,10 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Wed Apr 22 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 0.1-58.sme
+- Mongo remove EOL 5 and 6 repos
+- Mongo add 8.0, 8.2, 8.3 repos
+
 * Tue Feb 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-57.sme
 - update nodejs repos
 
@@ -685,7 +689,7 @@ done
 # Mongodb
 #####################
 #####################
-for nodever  in "5.0" "6.0" "7.0"; do
+for nodever  in "7.0" "8.0" "8.2" "8.3"; do
 REPO['reponame']="mongodb$nodever"
 REPO['pkgname']='mongodb'
 REPO['fullreponame']="Mongodb $nodever"
@@ -1524,7 +1528,7 @@ EOF
 
 cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30mongodbDeleteOldRepos
 {
-    for my $dbVer (qw( 0.9 1.0 3.0 3.1 3.2 3.3 3.4 3.5 3.6 3.7 4.0 4.1 4.2 4.3 4.4)) {
+    for my $dbVer (qw( 0.9 1.0 3.0 3.1 3.2 3.3 3.4 3.5 3.6 3.7 4.0 4.1 4.2 4.3 4.4 5.0 6.0)) {
         $dataBase = "mongodb$dbVer";
         my $repo = $DB->get($dataBase);
         $repo->delete if $repo;
