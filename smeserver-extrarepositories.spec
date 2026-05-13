@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 58
+%define release 59
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Wed May 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-59.sme
+- update Zabbix
+
 * Wed Apr 22 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 0.1-58.sme
 - Mongo remove EOL 5 and 6 repos
 - Mongo add 8.0, 8.2, 8.3 repos
@@ -1416,8 +1419,8 @@ createrepo
 #Zabbix2.4
 #####################
 #####################
-declare -A zabshort=( ['1.8']='18' ['2.0']='20' ['2.0']='20' ['2.4']='24' ['3.0']='30' ['3.2']='32' ['3.4']='34' ['4.0']='40' ['4.2']='42' ['4.4']='44' ['4.5']='45' ['5.0']='50' ['5.1']='51' ['5.2']='52' ['5.3']='53' ['5.4']='54'  ['5.5']='55' )
-for elasver  in "4.2" "4.4"  '4.5' '5.0' '5.1' '5.2' '5.3' '5.4' '5.5'; do
+declare -A zabshort=( ['5.0']='50' ['5.1']='51' ['5.2']='52' ['5.3']='53' ['5.4']='54' ['5.5']='55' ['6.0']='60' ['6.2']='62' ['7.0']='70'  ['8.0']='80'  )
+for elasver  in '5.0' '5.5' '6.0' '7.0' '8.0'; do
 REPO['reponame']="zabbix${zabshort[$elasver]}"
 REPO['pkgname']='zabbix'
 REPO['fullreponame']="Zabbix $elasver Official Repository"
@@ -1434,24 +1437,7 @@ REPO['Priority']=''
 createrepo
 done
 
-# webfront sclo
-for elasver  in '5.0' '5.1'; do
-REPO['reponame']="zabbix${zabshort[$elasver]}-frontend"
-REPO['pkgname']='zabbix'
-REPO['fullreponame']="Zabbix $elasver Official Repository"
-REPO['EnableGroups']='no'
-REPO['Visible']='yes'
-REPO['status']='disabled'
-REPO['BaseURL']="http://repo.zabbix.com/zabbix/$elasver/rhel/\$releasever/\$basearch/frontend/"
-REPO['MirrorList']=''
-REPO['GPGCheck']='yes'
-REPO['GPGKey']="http://repo.zabbix.com/RPM-GPG-KEY-ZABBIX-A14FE591"
-REPO['Exclude']=''
-REPO['IncludePkgs']=''
-REPO['Priority']=''
-createrepo
-done
-
+# webfront sclo was for el7 only
 
 
 #####################
