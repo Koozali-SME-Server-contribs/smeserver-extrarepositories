@@ -1554,7 +1554,7 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30pgsql
 #       my $repo = $DB->get($dataBase) or next;
 #       my $gpgurl = $repo->prop('GPGKey');
 #       $repo->set_prop('GPGKey','https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7') if (index($gpgurl, "keys") == -1)
-    }
+#    }
 }
 
 EOF
