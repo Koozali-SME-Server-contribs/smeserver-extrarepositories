@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 59
+%define release 60
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Thu May 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-60.sme
+- update postgresql [SME: 13467]
+
 * Wed May 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-59.sme
 - update Zabbix
 
@@ -880,7 +883,7 @@ createrepo
 # Postgresql
 #####################
 #####################
-for pgsqlver  in   "12" "13" "14" "15" "16"; do
+for pgsqlver  in   "14" "15" "16" "17" "18"; do
 REPO['reponame']="pgsql$pgsqlver"
 REPO['pkgname']='pgsql'
 REPO['fullreponame']="Postgresql $pgsqlver"
@@ -1526,7 +1529,7 @@ EOF
 cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30pgsql
 {
     # delete old repos
-    for my $dbVer (qw( 9.6 10 11)) {
+    for my $dbVer (qw( 9.6 10 11 12 13)) {
         $dataBase = "pgsql$dbVer";
         my $repo = $DB->get($dataBase);
         $repo->delete if $repo;
@@ -1540,17 +1543,17 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30pgsql
     # update keys
     #old was https://download.postgresql.org/pub/repos/yum/RPM-GPG-KEY-PGDG-** 
     #new is https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7
-    for my $dbVer (qw( 12 13)) {
-       for my $case (qw(nonfree common)) {
-           $dataBase = "pgsql$dbVer-$case"; 
-           my $repo = $DB->get($dataBase) or next;
-           my $gpgurl = $repo->prop('GPGKey');
-           $repo->set_prop('GPGKey','https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7') if (index($gpgurl, "keys") == -1)       
-       }
-       $dataBase = "pgsql$dbVer";
-       my $repo = $DB->get($dataBase) or next;
-       my $gpgurl = $repo->prop('GPGKey');
-       $repo->set_prop('GPGKey','https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7') if (index($gpgurl, "keys") == -1)
+#    for my $dbVer (qw( 12 13)) {
+#       for my $case (qw(nonfree common)) {
+#           $dataBase = "pgsql$dbVer-$case"; 
+#           my $repo = $DB->get($dataBase) or next;
+#           my $gpgurl = $repo->prop('GPGKey');
+#           $repo->set_prop('GPGKey','https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7') if (index($gpgurl, "keys") == -1)       
+#       }
+#       $dataBase = "pgsql$dbVer";
+#       my $repo = $DB->get($dataBase) or next;
+#       my $gpgurl = $repo->prop('GPGKey');
+#       $repo->set_prop('GPGKey','https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7') if (index($gpgurl, "keys") == -1)
     }
 }
 
