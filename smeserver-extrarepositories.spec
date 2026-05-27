@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 60
+%define release 61
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-61.sme
+- Mongo re add 4.4 repo without AVX flag required 
+
 * Thu May 14 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-60.sme
 - update postgresql [SME: 13467]
 
@@ -695,7 +698,7 @@ done
 # Mongodb
 #####################
 #####################
-for nodever  in "7.0" "8.0" "8.2" "8.3"; do
+for nodever  in "4.4" "7.0" "8.0" "8.2" "8.3"; do
 REPO['reponame']="mongodb$nodever"
 REPO['pkgname']='mongodb'
 REPO['fullreponame']="Mongodb $nodever"
