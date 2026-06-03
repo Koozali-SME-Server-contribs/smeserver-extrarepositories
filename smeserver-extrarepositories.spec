@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 62
+%define release 63
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Tue Jun 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-63.sme
+- update virtualbox gpg
+
 * Wed May 27 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-62.sme
 - Mongo re add 4.4 repo without AVX flag required 
 
@@ -1350,7 +1353,7 @@ REPO['status']='disabled'
 REPO['BaseURL']='http://download.virtualbox.org/virtualbox/rpm/el/$releasever/$basearch'
 REPO['MirrorList']=''
 REPO['GPGCheck']='yes'
-REPO['GPGKey']='https://www.virtualbox.org/download/oracle_vbox.asc'
+REPO['GPGKey']='https://www.virtualbox.org/download/oracle_vbox_2016.asc'
 REPO['Exclude']=''
 REPO['IncludePkgs']=''
 REPO['Priority']=''
