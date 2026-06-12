@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 63
+%define release 64
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -21,6 +21,9 @@ Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHE
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Thu Jun 11 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-64.sme
+- update SOGo repo
+
 * Tue Jun 02 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-63.sme
 - update virtualbox gpg
 
@@ -1165,36 +1168,16 @@ createrepo
 
 #####################
 #####################
-#Sogo3 nightly
-#####################
-#####################
-REPO['reponame']='sogo3'
-REPO['pkgname']='sogo'
-REPO['fullreponame']='Inverse SOGo 3 Repository'
-REPO['EnableGroups']='no'
-REPO['Visible']='yes'
-REPO['status']='disabled'
-REPO['BaseURL']='http://packages.inverse.ca/SOGo/nightly/3/rhel/$releasever/$basearch'
-REPO['MirrorList']=''
-REPO['GPGCheck']='no'
-REPO['GPGKey']=''
-REPO['Exclude']=''
-REPO['IncludePkgs']='gnustep-base,gnustep-make,libmemcached,libwbxml,sogo*,sope49*'
-REPO['Priority']=''
-createrepo
-
-#####################
-#####################
 #Sogo4 nightly
 #####################
 #####################
-REPO['reponame']='sogo4'
+REPO['reponame']='sogo5'
 REPO['pkgname']='sogo'
-REPO['fullreponame']='Inverse SOGo 4 Repository'
+REPO['fullreponame']='Inverse SOGo 5 Repository'
 REPO['EnableGroups']='no'
 REPO['Visible']='yes'
 REPO['status']='disabled'
-REPO['BaseURL']='http://packages.inverse.ca/SOGo/nightly/4/rhel/$releasever/$basearch'
+REPO['BaseURL']='http://packages.inverse.ca/SOGo/nightly/5/rhel/$releasever/$basearch'
 REPO['MirrorList']=''
 REPO['GPGCheck']='no'
 REPO['GPGKey']=''
@@ -1500,6 +1483,12 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/90sogo
             $repo->delete('Exclude');
         }
     }
+    for my $dbVer (qw( 3 4)) {
+        $dataBase = "sogo$dbVer";
+        my $repo = $DB->get($dataBase);
+        $repo->delete if $repo;
+    }
+
 }
 
 EOF
