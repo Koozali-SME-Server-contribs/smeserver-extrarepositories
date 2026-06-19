@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 64
+%define release 65
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -16,11 +16,16 @@ Requires: smeserver-update >= 11.0.0-28
 AutoReqProv: no
 Source0: https://raw.githubusercontent.com/ONLYOFFICE/repo/master/centos/RPM-GPG-KEY-ONLYOFFICE
 Source1: https://download.postgresql.org/pub/repos/yum/keys/PGDG-RPM-GPG-KEY-RHEL7
+#https://packages.adoptium.net/artifactory/api/gpg/key/public
+Source2: RPM-GPG-KEY-temurin
 
 %description
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Thu Jun 18 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-65.sme
+- add temurin java support 8, 11, 19, 20, 21, 22, 23, 24, 25, 26
+
 * Thu Jun 11 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-64.sme
 - update SOGo repo
 
@@ -239,6 +244,7 @@ mkdir -p $RPM_BUILD_ROOT/usr/share/rpm-gpg-keys/
 #/usr/share/rpm-gpg-keys/RPM-GPG-KEY-${REPO['reponame']}
 cp %SOURCE0  $RPM_BUILD_ROOT/usr/share/rpm-gpg-keys/
 cp %SOURCE1  $RPM_BUILD_ROOT/usr/share/rpm-gpg-keys/PGDG-RPM-GPG-KEY-RHEL7-pgsql
+cp %SOURCE2  $RPM_BUILD_ROOT/usr/share/rpm-gpg-keys/ 
 
 # if needing to migrate something :
 #mkdir -p $RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate
@@ -1324,6 +1330,28 @@ createrepo
 
 #####################
 #####################
+#Temurin Java JDK JRE
+#####################
+#####################
+REPO['reponame']='temurin'
+REPO['pkgname']=${REPO['reponame']}
+REPO['fullreponame']='temurin Adoptium Java JDK JRE'
+REPO['EnableGroups']='no'
+REPO['Visible']='yes'
+REPO['status']='enabled'
+REPO['BaseURL']='https://packages.adoptium.net/artifactory/rpm/rhel/$releasever/$basearch'
+REPO['MirrorList']=''
+REPO['GPGCheck']='yes'
+REPO['GPGKey']='https://packages.adoptium.net/artifactory/api/gpg/key/public'
+REPO['Exclude']=''
+REPO['IncludePkgs']=''
+REPO['Priority']=''
+REPO['enabled_metadata']='1'
+createrepo
+
+
+#####################
+#####################
 #VirtualBox
 #####################
 #####################
@@ -1560,7 +1588,7 @@ EOF
 
 rm -f %{name}-%{version}-filelist*
 /sbin/e-smith/genfilelist $RPM_BUILD_ROOT 			> %{name}-%{version}-filelist
-cat %{name}-%{version}-filelist|grep asterisk 			> %{name}-%{version}-filelist-asterisk
+cat %{name}-%{version}-filelist| grep asterisk 			> %{name}-%{version}-filelist-asterisk
 cat %{name}-%{version}-filelist| grep atomic			> %{name}-%{version}-filelist-atomic
 cat %{name}-%{version}-filelist| grep bareos			> %{name}-%{version}-filelist-bareos
 cat %{name}-%{version}-filelist| grep collaboraoffice		> %{name}-%{version}-filelist-collaboraoffice
@@ -1589,6 +1617,7 @@ cat %{name}-%{version}-filelist| grep rpmfusion			> %{name}-%{version}-filelist-
 cat %{name}-%{version}-filelist| grep sogo			> %{name}-%{version}-filelist-sogo
 cat %{name}-%{version}-filelist| grep spectrum2			> %{name}-%{version}-filelist-spectrum2
 cat %{name}-%{version}-filelist| grep springdale		> %{name}-%{version}-filelist-springdale
+cat %{name}-%{version}-filelist| grep temurin                   > %{name}-%{version}-filelist-temurin
 cat %{name}-%{version}-filelist| grep virtualbox		> %{name}-%{version}-filelist-virtualbox
 cat %{name}-%{version}-filelist| grep -i wandisco               > %{name}-%{version}-filelist-wandisco
 cat %{name}-%{version}-filelist| grep webtatic			> %{name}-%{version}-filelist-webtatic
@@ -1831,6 +1860,13 @@ Summary: Springdale PUIAS Linux repos
 Springdale PUIAS Linux repos
 %files springdale -f  %{name}-%{version}-filelist-springdale
 %defattr(-,root,root)
+
+%package temurin
+Summary: Temurin Java Repository
+%description temurin 
+temurin adoptium java repository open JRE JDK
+%files temurin -f  %{name}-%{version}-filelist-temurin
+%defattr(-,root,root
 
 %package virtualbox
 Summary: Virtualbox Repository
