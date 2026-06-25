@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 65
+%define release 66
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -23,6 +23,9 @@ Source2: RPM-GPG-KEY-temurin
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Wed Jun 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-66.sme
+- add crowdsec repo
+
 * Thu Jun 18 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-65.sme
 - add temurin java support 8, 11, 19, 20, 21, 22, 23, 24, 25, 26
 
@@ -415,6 +418,47 @@ REPO['Exclude']=''
 REPO['IncludePkgs']=''
 REPO['Priority']=''
 createrepo
+
+#####################
+#####################
+#crowdsec
+#####################
+#####################
+REPO['reponame']='crowdsec'
+REPO['pkgname']=${REPO['reponame']}
+REPO['fullreponame']='crowdsec_crowdsec'
+REPO['EnableGroups']='no'
+REPO['Visible']='yes'
+REPO['status']='enabled'
+REPO['BaseURL']='https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch'
+REPO['MirrorList']=''
+REPO['GPGCheck']='yes'
+REPO['GPGKey']='https://packagecloud.io/crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-EDE2C695EC9A5A5C.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-C822EDD6B39954A1.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-FED78314A2468CCF.pub.gpg'
+REPO['Exclude']=''
+REPO['IncludePkgs']=''
+REPO['Priority']=''
+createrepo
+
+#####################
+#####################
+#crowdsec
+#####################
+#####################
+REPO['reponame']='crowdsec_source'
+REPO['pkgname']=${REPO['reponame']}
+REPO['fullreponame']='crowdsec_crowdsec-source'
+REPO['EnableGroups']='no'
+REPO['Visible']='mo'
+REPO['status']='disabled'
+REPO['BaseURL']='https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/SRPM'
+REPO['MirrorList']=''
+REPO['GPGCheck']='yes'
+REPO['GPGKey']='https://packagecloud.io/crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-EDE2C695EC9A5A5C.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-C822EDD6B39954A1.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-FED78314A2468CCF.pub.gpg'
+REPO['Exclude']=''
+REPO['IncludePkgs']=''
+REPO['Priority']=''
+createrepo
+
 
 #####################
 #####################
@@ -1592,6 +1636,7 @@ cat %{name}-%{version}-filelist| grep asterisk 			> %{name}-%{version}-filelist-
 cat %{name}-%{version}-filelist| grep atomic			> %{name}-%{version}-filelist-atomic
 cat %{name}-%{version}-filelist| grep bareos			> %{name}-%{version}-filelist-bareos
 cat %{name}-%{version}-filelist| grep collaboraoffice		> %{name}-%{version}-filelist-collaboraoffice
+cat %{name}-%{version}-filelist| grep crowdsec                  > %{name}-%{version}-filelist-crowdsec
 cat %{name}-%{version}-filelist| grep docker-ce			> %{name}-%{version}-filelist-docker-ce
 cat %{name}-%{version}-filelist| grep egroupware 		> %{name}-%{version}-filelist-egroupware
 cat %{name}-%{version}-filelist| grep elastic			> %{name}-%{version}-filelist-elastic
@@ -1677,6 +1722,13 @@ Summary: collaboraoffice repo
 %description collaboraoffice
 collaboraoffice repo
 %files collaboraoffice -f  %{name}-%{version}-filelist-collaboraoffice
+%defattr(-,root,root)
+
+%package crowdsec
+Summary: crowdsec repo
+%description crowdsec
+crowdsec repo
+%files crowdsec -f  %{name}-%{version}-filelist-crowdsec
 %defattr(-,root,root)
 
 %package docker-ce
