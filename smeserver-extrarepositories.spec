@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 66
+%define release 67
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -23,6 +23,9 @@ Source2: RPM-GPG-KEY-temurin
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Sat Oct 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-67.sme
+- cleanup gpg key of crowdsec
+
 * Wed Jun 24 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-66.sme
 - add crowdsec repo
 
@@ -433,7 +436,7 @@ REPO['status']='enabled'
 REPO['BaseURL']='https://packagecloud.io/crowdsec/crowdsec/rpm_any/rpm_any/$basearch'
 REPO['MirrorList']=''
 REPO['GPGCheck']='yes'
-REPO['GPGKey']='https://packagecloud.io/crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-EDE2C695EC9A5A5C.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-C822EDD6B39954A1.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-FED78314A2468CCF.pub.gpg'
+REPO['GPGKey']='https://packagecloud.io/crowdsec/crowdsec/gpgkey https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-C822EDD6B39954A1.pub.gpg https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-FED78314A2468CCF.pub.gpg'
 REPO['Exclude']=''
 REPO['IncludePkgs']=''
 REPO['Priority']=''
@@ -1627,6 +1630,19 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30pgsql
 EOF
 
 
+# https://packagecloud.io/crowdsec/crowdsec/gpgkey/crowdsec-crowdsec-EDE2C695EC9A5A5C.pub.gpg
+cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30crowdsec
+{
+    for my $name ( qw(crowdsec crowdsec_source) )
+    {
+        my $repo = $DB->get($name) or next;
+        my $GPGKey = $repo->prop('GPGKey') || '';
+        if ($GPGKey =~ s/https:\/\/packagecloud.io\/crowdsec\/crowdsec\/gpgkey\/crowdsec-crowdsec-EDE2C695EC9A5A5C.pub.gpg//g)
+                {$repo->set_prop('GPGKey', $GPGKey);}
+    }
+
+}
+EOF
 
 ##########################################################
 
