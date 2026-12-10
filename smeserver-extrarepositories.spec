@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 67
+%define release 68
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -23,6 +23,9 @@ Source2: RPM-GPG-KEY-temurin
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
+* Wed Dec 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-68.sme
+- update asterisk key [SME: 13890]
+
 * Sat Oct 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-67.sme
 - cleanup gpg key of crowdsec
 
@@ -308,7 +311,7 @@ REPO['status']='disabled'
 REPO['BaseURL']=""#https://ast.tucny.com/repo/asterisk-$elasver/el\$releasever/\$basearch/
 REPO['MirrorList']="https://ast.tucny.com/mirrorlist.php?release=\$releasever&arch=\$basearch&repo=asterisk-$elasver"
 REPO['GPGCheck']='yes'
-REPO['GPGKey']="https://ast.tucny.com/repo/RPM-GPG-KEY-dtucny"
+REPO['GPGKey']="https://ast.tucny.com/repo/RPM-GPG-KEY-tucnyastrepo"
 REPO['Exclude']=''
 REPO['IncludePkgs']=''
 REPO['Priority']=''
@@ -324,7 +327,7 @@ REPO['status']='disabled'
 REPO['BaseURL']=''#https://ast.tucny.com/repo/asterisk-common/el$releasever/$basearch/
 REPO['MirrorList']='https://ast.tucny.com/mirrorlist.php?release=$releasever&arch=$basearch&repo=asterisk-common'
 REPO['GPGCheck']='yes'
-REPO['GPGKey']='https://ast.tucny.com/repo/RPM-GPG-KEY-dtucny'
+REPO['GPGKey']='https://ast.tucny.com/repo/RPM-GPG-KEY-tucnyastrepo'
 REPO['Exclude']=''
 REPO['IncludePkgs']=''
 REPO['Priority']=''
@@ -1643,6 +1646,29 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30crowdse
 
 }
 EOF
+
+cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30asterisk
+{
+    my $new_key = 'https://ast.tucny.com/repo/RPM-GPG-KEY-tucnyastrepo';
+    my $old_key = 'https://ast.tucny.com/repo/RPM-GPG-KEY-dtucny';
+    for my $name ( qw(
+        asterisk-common
+        asterisk-17
+        asterisk-18
+        asterisk-19
+        asterisk-20
+        asterisk-22) )
+    {
+        my $rec = $DB->get($name) or next;
+        my $current_key = $rec->prop('GPGKey') || '';
+
+        if ($current_key eq $old_key) {
+            $rec->set_prop('GPGKey', $new_key);
+        }
+    }
+}
+EOF 
+
 
 ##########################################################
 
