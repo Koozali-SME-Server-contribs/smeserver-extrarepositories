@@ -1,6 +1,6 @@
 %define name smeserver-extrarepositories
 %define version 0.1
-%define release 68
+%define release 69	
 Summary: easy configuration of extra yum repo
 Name: %{name}
 Version: %{version}
@@ -23,7 +23,7 @@ Source2: RPM-GPG-KEY-temurin
 Provides configuration for external yum repository comaptible with Koozali SME Server.
 
 %changelog
-* Wed Dec 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-68.sme
+* Wed Dec 09 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-69.sme
 - update asterisk key [SME: 13890]
 
 * Sat Oct 17 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.1-67.sme
@@ -1667,7 +1667,7 @@ cat << 'EOF'  >$RPM_BUILD_ROOT/etc/e-smith/db/yum_repositories/migrate/30asteris
         }
     }
 }
-EOF 
+EOF
 
 
 ##########################################################
